@@ -1,0 +1,1 @@
+{"uuid":"7177029d-080e-45e1-b6f4-9df13d79fe37","name":"Default Suite","children":["a9f55b02-baf0-4b05-b388-61a68e3dd92b"],"befores":[{"name":"configureLogs","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1770998349391,"stop":1770998349398}],"afters":[],"start":1770998349377,"stop":1770998364227}

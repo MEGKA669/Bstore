@@ -13,13 +13,17 @@ import java.util.NoSuchElementException;
 
 public class UIUtils {
     public static void clickElement(WebDriver driver , By locator , int timeOutSecond){
+        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(timeOutSecond));
         WebElement element = findElementInAllIframes(driver , locator , 15);
         if (element == null )
             throw new NoSuchElementException("Element non trouvé: " + locator);
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(timeOutSecond));
         wait.until(ExpectedConditions.elementToBeClickable(element));
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);",element);
-        element.click();
+        try {
+            element.click();
+        }catch (Exception e ){
+            ((JavascriptExecutor)driver).executeScript("arguments[0].click();",element);
+        }
         driver.switchTo().defaultContent();
     }
 
@@ -48,4 +52,6 @@ public class UIUtils {
             }
         return null;
         }
+
+
 }

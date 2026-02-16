@@ -1,5 +1,6 @@
 package Pages;
 
+import Drivers.strategies.DriverManager;
 import Utils.Constantes;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -9,12 +10,9 @@ import java.time.Duration;
 
 public class PaiementPage {
 
-    private WebDriver driver;
-
-    public PaiementPage(WebDriver driver){
-        this.driver = driver;
-    }
-
+    private WebDriver driver(){
+        return DriverManager.getDriver();
+    };
 
     private By pagePaiementIsDisplayed = By.xpath("//div[contains(@class,'form-section')]//h2[normalize-space(text())='Informations de Livraison']");
 
@@ -31,7 +29,7 @@ public class PaiementPage {
 
 
     public boolean checkPagePaiementIsDisplayed(){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver() , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(pagePaiementIsDisplayed)).isDisplayed();
             return true ;
@@ -42,35 +40,35 @@ public class PaiementPage {
 
 
     public void enterInformation(String fullname , String address , String city , String postalCode , String country){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver() , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(nameField)).clear();
-        driver.findElement(nameField).sendKeys(fullname);
+        driver().findElement(nameField).sendKeys(fullname);
 
         wait.until(ExpectedConditions.presenceOfElementLocated(addressField)).clear();
-        driver.findElement(addressField).sendKeys(address);
+        driver().findElement(addressField).sendKeys(address);
 
         wait.until(ExpectedConditions.presenceOfElementLocated(cityField)).clear();
-        driver.findElement(cityField).sendKeys(city);
+        driver().findElement(cityField).sendKeys(city);
 
         wait.until(ExpectedConditions.presenceOfElementLocated(postalCodeField)).clear();
-        driver.findElement(postalCodeField).sendKeys(postalCode);
+        driver().findElement(postalCodeField).sendKeys(postalCode);
 
         wait.until(ExpectedConditions.presenceOfElementLocated(countryField)).clear();
-        driver.findElement(countryField).sendKeys(country);
+        driver().findElement(countryField).sendKeys(country);
     }
 
     public void selectShippingMethod(String method){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
-        WebElement radioLabel = driver.findElement(By.xpath("//input[@name='shippingMethod' and @value='" + method + "']/parent::label"));
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();",radioLabel);
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebElement radioLabel = driver().findElement(By.xpath("//input[@name='shippingMethod' and @value='" + method + "']/parent::label"));
+        ((JavascriptExecutor)driver()).executeScript("arguments[0].scrollIntoView();",radioLabel);
         wait.until(ExpectedConditions.elementToBeClickable(radioLabel));
         radioLabel.click();
     }
 
     public void selectPaymentMethod(String paymentMethode){
-        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
-        WebElement paymentchoices = driver.findElement(By.xpath("//div[contains(@class,'payment-card')]//span[normalize-space(text())='" + paymentMethode + "']"));
+        WebDriverWait wait = new WebDriverWait(driver(),Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebElement paymentchoices = driver().findElement(By.xpath("//div[contains(@class,'payment-card')]//span[normalize-space(text())='" + paymentMethode + "']"));
         wait.until(ExpectedConditions.elementToBeClickable(paymentchoices));
         paymentchoices.click();
     }
@@ -79,12 +77,12 @@ public class PaiementPage {
         return Double.parseDouble(text.replaceAll("[^0-9.,]", "").replace(",","."));
     }
     public boolean verificationPrice(){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(totalPrice));
             wait.until(ExpectedConditions.visibilityOfElementLocated(totalPriceButton));
-            String panierText = driver.findElement(totalPrice).getText();
-            String buttonText = driver.findElement(totalPriceButton).getText();
+            String panierText = driver().findElement(totalPrice).getText();
+            String buttonText = driver().findElement(totalPriceButton).getText();
             double panier = extractPrice(panierText);
             double bouton = extractPrice(buttonText);
            return panier == bouton;
@@ -95,7 +93,7 @@ public class PaiementPage {
 
 
     public void pressTotalButton(){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver() , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         wait.until(ExpectedConditions.elementToBeClickable(totalPriceButton)).click();
     }
 

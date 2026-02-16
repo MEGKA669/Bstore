@@ -1,9 +1,21 @@
 import Pages.CardPage;
 import Utils.Constantes;
+import org.apache.log4j.Logger;
 import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
+
+@Listeners(Utils.ScreenShots.class)
 public class CardTest extends BaseTest {
+private static final Logger logger = Logger.getLogger(CardTest.class);
+    @BeforeMethod
+    public void navigateToCard(){
+        loginIfNeeded();
+        helperClass.goToPaiement();
+        helperClass.goToCard();
+    }
 
     //@Test
     public void checkInfoCardAndPayLinkTest(){

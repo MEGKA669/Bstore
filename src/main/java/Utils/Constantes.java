@@ -1,9 +1,7 @@
 package Utils;
 
 public class Constantes {
-    public static final String CHROME = "Drivers.strategies.Chrome";
-    public static final String FIREFOX = "Drivers.strategies.Firefox";
-    public static final int IMPLICITTIMEOUT = 15;
+    public static final int IMPLICITTIMEOUT = 10;
     public static final String NAVIGATEUR = "navigateur";
 
     public static final String LOGTOCONNEXION = "Connectez-vous à votre compte";
@@ -12,7 +10,7 @@ public class Constantes {
     public static final String FILENAME = "Framework.properties";
 
     public static final String FILENOTFOUNDEXCEPTION = "Fichier introuvable ou corrompu";
-    public static final String URL = "https://bstore-app.netlify.app/";
+    public static final String URL = "url";
     public static final String SIZEXS = "XS";
     public static final String SIZEM = "M";
     public static final String SIZES = "S";

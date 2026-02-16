@@ -1,5 +1,5 @@
 package Pages;
-
+import Drivers.strategies.DriverManager;
 import Utils.Constantes;
 import Utils.UIUtils;
 import org.openqa.selenium.By;
@@ -14,11 +14,9 @@ import java.time.Duration;
 import java.util.List;
 
 public class CardPage {
-    private WebDriver driver;
-
-    public CardPage(WebDriver driver){
-        this.driver = driver;
-    }
+    private WebDriver driver(){
+        return DriverManager.getDriver();
+    };
 
     private By bstoreCommandeVerification = By.xpath("//div[contains(@class,'ExpandableText')]//div[normalize-space()='Commande Bstore']");
 
@@ -38,7 +36,7 @@ public class CardPage {
 
 
     public boolean verificationCardPageIsDisplayed(){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver() , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(bstoreCommandeVerification)).isDisplayed();
             return true;
@@ -48,24 +46,24 @@ public class CardPage {
     }
 
     public void enterCardInformationStandard(String cardNumber , String dateExpCard , String cvcCard , String fullNameCard){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         wait.until(ExpectedConditions.visibilityOfElementLocated(cardNumberField));
-        driver.findElement(cardNumberField).sendKeys(cardNumber);
+        driver().findElement(cardNumberField).sendKeys(cardNumber);
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(dateExpCardField));
-        driver.findElement(dateExpCardField).sendKeys(dateExpCard);
+        driver().findElement(dateExpCardField).sendKeys(dateExpCard);
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(cvcCardField));
-        driver.findElement(cvcCardField).sendKeys(cvcCard);
+        driver().findElement(cvcCardField).sendKeys(cvcCard);
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(fullNameCardField));
-        driver.findElement(fullNameCardField).sendKeys(fullNameCard);
+        driver().findElement(fullNameCardField).sendKeys(fullNameCard);
 
-        Select selectCountry = new Select(driver.findElement(billingCountryField));
+        Select selectCountry = new Select(driver().findElement(billingCountryField));
         selectCountry.selectByValue(Constantes.COUNTRY_VALUE);
     }
     public void enterLinkEmail(String email) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(mailCardField)).sendKeys(email);
     }
@@ -74,38 +72,26 @@ public class CardPage {
         STANDARD
     }
     public void choixStandardPayement(){
-        List<WebElement> iframes = driver.findElements(By.tagName("iframe"));
-        System.out.println("Nombre d'iframe  : " + iframes.size());
-        for(int i = 0 ; i < iframes.size(); i++ ){
-            System.out.println(i + " -> " + iframes.get(i).getAttribute("name") +
-                    " / " + iframes.get(i).getAttribute("class") +
-                    " / " + iframes.get(i).getAttribute("id")
-            );
-        }
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(modalOverlay));
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         for (int i = 0; i < 6; i++) {
             By otpInput = By.cssSelector("input[data-testid='sms-code-input-" + i + "']");
             wait.until(ExpectedConditions.elementToBeClickable(otpInput)).sendKeys("0");
         }
         wait.until(ExpectedConditions.invisibilityOfElementLocated(modalOverlay));
-        UIUtils.clickElement(driver,payWithoutLink,15);
+        UIUtils.clickElement(driver(),payWithoutLink,15);
     }
     public void clickSubmitButtonStandard(){
-        UIUtils.clickElement(driver,submitButtonStandard , 15);
+        UIUtils.clickElement(driver(),submitButtonStandard , 15);
     }
-
-
-
     public void clickSubmitButtonLink(){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         wait.until(ExpectedConditions.visibilityOfElementLocated(modalOverlay));
         for (int i = 0; i < 6; i++) {
             By otpInput = By.cssSelector("input[data-testid='sms-code-input-" + i + "']");
             wait.until(ExpectedConditions.elementToBeClickable(otpInput)).sendKeys("0");
         }
         wait.until(ExpectedConditions.invisibilityOfElementLocated(modalOverlay));
-        UIUtils.clickElement(driver , submitButtonField , Constantes.IMPLICITTIMEOUT);
+        UIUtils.clickElement(driver() , submitButtonField , Constantes.IMPLICITTIMEOUT);
     }
 
     public void pay(PayementType type){
@@ -118,8 +104,11 @@ public class CardPage {
                 break;
         }
     }
+
+
+
     public boolean validationStatusCommand(){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver() , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
 
         try {
         wait.until(ExpectedConditions.visibilityOfElementLocated(verificationOrderStatus)).isDisplayed();

@@ -1,51 +1,65 @@
-import Drivers.driverSingleton;
+import Drivers.strategies.DriverFactory;
+import Drivers.strategies.DriverManager;
 import Pages.*;
 import Utils.Constantes;
 import Utils.FrameworkPropertiesLoad;
-import org.openqa.selenium.WebDriver;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeClass;
+import Utils.ScreenShots;
+import org.apache.log4j.PropertyConfigurator;
+import org.testng.annotations.*;
 
 
 public class BaseTest {
-    protected WebDriver driver;
     protected HomePage homePage;
     protected LoginPage loginPage;
     protected ShopPage shopPage;
     protected CheckoutPage checkoutPage;
     protected PaiementPage paiementPage;
     protected CardPage cardPage;
+    protected HelperClass helperClass;
     protected FrameworkPropertiesLoad frameworkPropertiesLoad;
+    protected ScreenShots screenShots;
 
-@BeforeClass
-public void setUp(){
-    frameworkPropertiesLoad = new FrameworkPropertiesLoad();
-    driverSingleton.getInstance(frameworkPropertiesLoad.getResultat(Constantes.NAVIGATEUR));
-    driver= driverSingleton.getDriver();
-    //initialiser les pages avec driver
-    homePage = new HomePage(driver);
-    loginPage = new LoginPage(driver);
-    shopPage = new ShopPage(driver);
-    checkoutPage = new CheckoutPage(driver);
-    paiementPage = new PaiementPage(driver);
-    cardPage = new CardPage(driver);
+    @BeforeSuite
+    public void configureLogs() {
+        PropertyConfigurator.configure("C:/Users/aitid/IdeaProjects/BstoreProject/src/main/resources/log4j.properties");
+    }
+
+    @Parameters("browser")
+    @BeforeMethod
+    public void setUp(@Optional("chrome") String browser) {
+        DriverManager.setDriver(DriverFactory.createInstance(browser));
+        DriverManager.getDriver().manage().window().maximize();
+        //initialiser les pages avec driver
+        homePage = new HomePage();
+        loginPage = new LoginPage();
+        shopPage = new ShopPage();
+        checkoutPage = new CheckoutPage();
+        paiementPage = new PaiementPage();
+        cardPage = new CardPage();
+        helperClass = new HelperClass();
+        frameworkPropertiesLoad = new FrameworkPropertiesLoad();
+        screenShots = new ScreenShots();
     }
 
     public void loginIfNeeded() {
-        driver.get(Constantes.URL);
-        if(!homePage.isUserLoggedIn()){
+        DriverManager.getDriver().get(frameworkPropertiesLoad.getResultat(Constantes.URL));
+        if (!homePage.isUserLoggedIn()) {
             homePage.clickToLogin();
             loginPage.loginAccount(frameworkPropertiesLoad.getResultat(Constantes.EMAIL),
                     frameworkPropertiesLoad.getResultat(Constantes.PASSWORD));
             loginPage.clickConnexionButton();
         }
+        shopPage.pageProductIsDisplayed();
     }
-    @AfterSuite
-    public void tearDown(){
-    if(driver != null){
-        driver.quit();
-    }
+
+    @AfterMethod
+    public void tearDown() {
+        if (DriverManager.getDriver() != null) {
+            DriverManager.getDriver().quit();
+            DriverManager.unload();
+        }
     }
 
 }
+
+

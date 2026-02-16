@@ -1,5 +1,6 @@
 package Pages;
 
+import Drivers.strategies.DriverManager;
 import Utils.Constantes;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
@@ -11,11 +12,10 @@ import java.time.Duration;
 
 public class CheckoutPage {
 
-    private WebDriver driver;
+    private WebDriver driver(){
+        return DriverManager.getDriver();
+    };
 
-    public CheckoutPage(WebDriver driver){
-        this.driver = driver;
-    }
 
     private By goToPanier = By.cssSelector("#root > header > div.header-first-section > div.options-section.item > div > div:nth-child(3) > svg");
     private By verificationPanierIsDisplayed = By.xpath("//header[contains(@class,'mantine-Drawer-header')]//h2[normalize-space(text())='Menu']");
@@ -25,13 +25,13 @@ public class CheckoutPage {
 
 
     public void displayPanier(){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         wait.until(ExpectedConditions.presenceOfElementLocated(goToPanier));
         wait.until(ExpectedConditions.elementToBeClickable(goToPanier)).click();
     }
     public boolean verificationMenuIsDisplayed(){
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+            WebDriverWait wait = new WebDriverWait(driver(), Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
             wait.until(ExpectedConditions.visibilityOfElementLocated(verificationPanierIsDisplayed)).isDisplayed();
             return true;
         } catch (TimeoutException e) {
@@ -40,7 +40,7 @@ public class CheckoutPage {
     }
 
     public void clickCheckButton(){
-        WebDriverWait wait = new WebDriverWait(driver , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
+        WebDriverWait wait = new WebDriverWait(driver() , Duration.ofSeconds(Constantes.IMPLICITTIMEOUT));
         wait.until(ExpectedConditions.elementToBeClickable(checkoutButton)).click();
     }
 }
